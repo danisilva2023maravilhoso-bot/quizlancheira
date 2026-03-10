@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1332320464392942');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=1332320464392942&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+    <title>Lancheira Prática & Divertida</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Outfit:wght@700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --color-orange: #F15A24;
+            --color-green: #8CC63F;
+            --color-blue: #26A9E1;
+            --color-yellow: #FFD204;
+            --color-red: #ED1C24;
+            --bg-light: #F9FBFC;
+            --bg-white: #FFFFFF;
+            --text-dark: #2D3436;
+            --text-muted: #636E72;
+            --font-primary: 'Inter', sans-serif;
+            --font-secondary: 'Outfit', sans-serif;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--font-secondary);
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 40px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            animation: pulse-green 2s infinite;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(46, 204, 113, 0.5);
+        }
+
+        header {
+            background: var(--bg-white);
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header img {
+            height: 60px;
+            transition: height 0.3s;
+        }
+
+        @media (max-width: 480px) {
+            header img {
+                height: 45px;
+            }
+
+            header {
+                padding: 10px 0;
+            }
+        }
+
+        .hero {
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            color: var(--color-orange);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Image Optimization */
+        /* Image Optimization - Premium Quality */
+        .hero-img-optimized {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            margin: 20px auto;
+            display: block;
+            image-rendering: auto;
+            /* Allow browser to smooth high-res images */
+            object-fit: cover;
+            border: 5px solid white;
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-md);
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .option {
+            padding: 20px;
+            border: 2px solid #EEE;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .option:hover {
+            border-color: var(--color-blue);
+            background-color: rgba(38, 169, 225, 0.05);
+        }
+
+        .loading-bar {
+            width: 100%;
+            height: 10px;
+            background: #EEE;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: var(--color-green);
+            transition: width 0.1s linear;
+        }
+
+        .sales-page {
+            display: none;
+        }
+
+        .sales-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--color-green);
+        }
+
+        .offer-box {
+            background: var(--color-yellow);
+            padding: 40px 20px;
+            border-radius: 24px;
+            text-align: center;
+            margin: 40px 0;
+            border: 4px dashed var(--color-orange);
+            overflow: visible;
+            box-shadow: var(--shadow-md);
+        }
+
+        .price-old {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        .price-new {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--color-red);
+            display: block;
+            margin: 15px 0;
+            line-height: normal;
+            padding: 5px 0;
+        }
+
+        @media (max-width: 480px) {
+            .price-new {
+                font-size: 2.8rem;
+            }
+        }
+
+        .bonus-item {
+            background: #FFF;
+            border: 1px solid #DDD;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bonus-price {
+            color: var(--color-orange);
+            font-weight: 700;
+        }
+
+        .bonus-price .zero {
+            color: var(--color-green);
+        }
+
+        /* Testimonial Slider */
+        .testimonial-slider-container {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding: 10px 5px;
+            scrollbar-width: none;
+        }
+
+        .testimonial-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonial-slide {
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .testimonial-author {
+            margin-top: 15px;
+            font-weight: 700;
+            color: var(--color-orange);
+        }
+
+        .stars {
+            color: #FFD204;
+            margin-bottom: 10px;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #DDD;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background: var(--color-orange);
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f8f9fa;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            padding: 0 20px;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s;
+            background: white;
+            color: var(--text-muted);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 20px 20px 20px;
+        }
+
+        .faq-item.active .faq-question span {
+            transform: rotate(45deg);
+        }
+
+        .faq-question span {
+            transition: transform 0.3s;
+            font-size: 1.5rem;
+            color: var(--color-orange);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 15px rgba(46, 204, 113, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+            }
+        }
+
+        .cta-btn,
+        .btn,
+        .btn-primary,
+        .cta-btn-vibrant,
+        .cta-btn-green,
+        .pulse-btn,
+        .pulse-green {
+            background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+            color: white !important;
+            font-size: 1.4rem !important;
+            font-weight: 900 !important;
+            border: none !important;
+            padding: 22px 35px !important;
+            border-radius: 50px !important;
+            box-shadow: 0 10px 25px rgba(46, 204, 113, 0.4) !important;
+            cursor: pointer !important;
+            transition: all 0.3s !important;
+            text-transform: uppercase !important;
+            width: 100% !important;
+            display: inline-block !important;
+            text-decoration: none !important;
+            text-align: center !important;
+            animation: pulse-green 2s infinite !important;
+        }
+
+        @media (max-width: 480px) {
+
+            .cta-btn,
+            .btn,
+            .btn-primary,
+            .cta-btn-vibrant,
+            .cta-btn-green {
+                font-size: 1.2rem !important;
+                padding: 16px 25px !important;
+            }
+        }
+
+        .cta-btn:hover,
+        .btn:hover,
+        .btn-primary:hover,
+        .cta-btn-vibrant:hover,
+        .cta-btn-green:hover {
+            transform: scale(1.05) !important;
+            box-shadow: 0 15px 35px rgba(46, 204, 113, 0.5) !important;
+        }
+
+        .sticky-bottom-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 20px 30px;
+            background: linear-gradient(to top, rgba(255, 255, 255, 1) 85%, rgba(255, 255, 255, 0));
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            padding-top: 80px;
+            padding-bottom: 110px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 60px;
+                padding-bottom: 110px;
+                overflow-x: hidden;
+            }
+
+            .price-stack {
+                padding: 15px 5px !important;
+                margin: 20px 0 !important;
+            }
+
+            .price-stack .new-price {
+                font-size: 2.2rem !important;
+            }
+
+            .container {
+                padding: 0 10px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <img src="assets/logo.png" alt="Lancheira Prática Logo">
+        </div>
+    </header>
+
+    <div id="progress-wrapper" class="container" style="display:none; margin-top:20px">
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <main id="main-content" class="container">
+        <!-- Dynamic Content Here -->
+    </main>
+
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step-' + step).classList.add('active');
+        }
+
+        function startProcessing() {
+            nextStep('processing');
+            let width = 0;
+            const progress = document.getElementById('progress');
+            const loadingText = document.getElementById('loading-text');
+            const interval = setInterval(() => {
+                if (width >= 100) { clearInterval(interval); showSales(); }
+                else {
+                    width++;
+                    progress.style.width = width + '%';
+                    if (width === 50) loadingText.innerText = "Gerando seu cardápio personalizado...";
+                }
+            }, 30);
+        }
+
+        function startCountdown() {
+            let hours = 2;
+            let minutes = 59;
+            let seconds = 59;
+            setInterval(() => {
+                const timerEl = document.getElementById('timer-count');
+                if (timerEl) {
+                    const h = String(hours).padStart(2, '0');
+                    const m = String(minutes).padStart(2, '0');
+                    const s = String(seconds).padStart(2, '0');
+                    timerEl.innerText = `${h}:${m}:${s}`;
+                }
+                if (seconds > 0) seconds--;
+                else {
+                    if (minutes > 0) { minutes--; seconds = 59; }
+                    else if (hours > 0) { hours--; minutes = 59; seconds = 59; }
+                }
+            }, 1000);
+        }
+
+        function showSales() {
+            document.getElementById('hero-section').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('sales-page').style.display = 'block';
+            const today = new Date().toLocaleDateString('pt-BR');
+            const todaySpan = document.getElementById('today-date');
+            if (todaySpan) todaySpan.innerText = today;
+            startCountdown();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function moveSlider(index) {
+            const slider = document.getElementById('t-slider');
+            const dots = document.querySelectorAll('.dot');
+            const cardWidth = slider.querySelector('.testimonial-slide').offsetWidth;
+            slider.scrollTo({ left: index * (cardWidth + 20), behavior: 'smooth' });
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        }
+
+        function toggleFaq(el) {
+            const item = el.parentElement;
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
